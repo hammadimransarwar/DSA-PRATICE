@@ -1,0 +1,66 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int* jagged[3];        // array of 3 row-pointers
+    int sizes[3] = {2, 4, 3}; // sizes of each row
+
+    // Allocate each row dynamically
+    for (int i = 0; i < 3; i++) {
+        jagged[i] = new int[sizes[i]];
+    }
+
+    // Fill rows with values using loops
+    int value = 10;
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < sizes[i]; j++) {
+            jagged[i][j] = value;
+            value += 10;   // increasing sequence
+        }
+    }
+
+    // Print jagged array
+    cout << "Jagged Array:\n";
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < sizes[i]; j++) {
+            cout << jagged[i][j] << " ";
+        }
+        cout << endl;
+    }
+
+    // Free memory
+    for (int i = 0; i < 3; i++) {
+        delete[] jagged[i];
+    }
+
+    return 0;
+}
+
+//2nd code
+
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int* jagged[3];   // Iliffe vector with 3 row pointers
+    int sizes[3] = {2, 4, 3};  // row lengths
+
+    // Allocate rows of different sizes
+    jagged[0] = new int[2]{10, 20};
+    jagged[1] = new int[4]{30, 40, 50, 60};
+    jagged[2] = new int[3]{70, 80, 90};
+
+    cout << "Jagged Array (rows of different lengths):\n";
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < sizes[i]; j++) {
+            cout << jagged[i][j] << " ";
+        }
+        cout << endl;
+    }
+
+    // Free memory
+    for (int i = 0; i < 3; i++) delete[] jagged[i];
+
+    return 0;
+}
